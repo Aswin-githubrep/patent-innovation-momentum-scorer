@@ -4,6 +4,7 @@
 A research prototype for analysing AI-related patent activity, comparing technology momentum, and exploring patent text through semantic search and unsupervised clustering.
 
 ![PIMS Dashboard](docs/images/dashboard.png)
+*2024–2025 cohorts are incomplete due to publication lag.*
 
 > **Research limitation:** PIMS is an exploratory research prototype, not a complete worldwide patent census, validated technology forecast, or investment recommendation. Its scores are relative to eligible categories in the current analytical snapshot. The NLP workflow uses a separate year-balanced sample of 5,200 patent families, not the full BigQuery-derived analytical dataset.
 
