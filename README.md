@@ -1,168 +1,290 @@
+ 
 # Patent Innovation Momentum Scorer (PIMS)
 
-PIMS is a research prototype for identifying AI-related patent activity, mapping patent families into a project-specific six-area AI technology taxonomy, comparing relative technology momentum, and exploring patent text through semantic search and unsupervised clustering.
+A research prototype for analysing AI-related patent activity, comparing technology momentum, and exploring patent text through semantic search and unsupervised clustering.
 
-> \*\*Research limitation:\*\* PIMS is not a complete worldwide patent census, a validated technology forecast, or an investment recommendation. Its momentum score is relative to eligible categories in the current analytical snapshot. The NLP workflow uses a reproducible, year-balanced sample of 5,200 patent families, not the full BigQuery corpus.
+![PIMS Dashboard](docs/images/dashboard.png)
 
-## What is included
+> **Research limitation:** PIMS is an exploratory research prototype, not a complete worldwide patent census, validated technology forecast, or investment recommendation. Its scores are relative to eligible categories in the current analytical snapshot. The NLP workflow uses a separate year-balanced sample of 5,200 patent families, not the full BigQuery-derived analytical dataset.
 
-* OECD 2025-inspired AI patent identification reference files and classifier.
-* Project-specific six-category taxonomy and CPC/evidence mapping references.
-* BigQuery-derived processed snapshots under `data/processed/`.
-* Patent text preprocessing, Sentence Transformer embeddings, cosine-similarity search, UMAP/HDBSCAN clustering, and TF-IDF cluster keywords under `src/nlp/`.
-* Streamlit dashboard under `dashboard/app.py`, including the existing momentum analytics and the NLP patent discovery section.
-* Historical pilot methodology and reproducibility reports under `docs/historical\_pilot/`.
+## What it does
 
-## Dashboard setup
+PIMS has two complementary components:
 
-Python 3.10+ is recommended. Use a virtual environment.
+**1. Core patent analytics**
+
+The BigQuery-derived candidate dataset (about 2.76 million publication records) is used to identify AI-related patent activity, map patent families into a six-category technology taxonomy, calculate relative momentum indicators, and examine annual activity and diversification.
+
+**2. NLP patent exploration**
+
+Uses a reproducible, year-balanced sample of 5,200 patent families to explore patent text through Sentence Transformer embeddings, cosine-similarity search, UMAP dimensionality reduction, HDBSCAN clustering, and TF-IDF keywords.
+
+The NLP sample is exploratory. Its cluster counts and shares must not be interpreted as population-level patent trends or technology prevalence.
+
+## Key results
+
+### Technology momentum scorecard
+
+| Technology | Relative score (0–100) | CAGR | Recent activity change | Confidence |
+|---|---:|---:|---:|---|
+| T1 — Machine Learning & AI Algorithms | 100 | 48.4% | 515.8% | Preliminary high confidence |
+| T2 — Computer Vision | 75 | 31.6% | 244.2% | Preliminary high confidence |
+| T3 — Natural Language Processing | 50 | 31.3% | 243.6% | Low confidence |
+| T5 — Robotics & Autonomous Systems | 25 | 14.2% | 61.7% | Low confidence |
+| T4 — Speech & Audio Intelligence | 0 | 5.0% | 21.1% | Preliminary high confidence |
+| T6 — AI Applications & Hardware | Unscored | — | — | Insufficient data |
+
+The scorecard contains five scored categories. The scores are therefore effectively relative ranks within this snapshot, not absolute measures of innovation.
+
+**Taxonomy version note:** The taxonomy mapping was updated after the v1 scorecard snapshot. The scorecard was not recomputed; NLP validation uses the updated mapping.
+
+### NLP clustering results
+
+The baseline HDBSCAN configuration produced:
+
+- **5,200** patent families in the year-balanced sample.
+- **53** semantic clusters.
+- **3,101** families assigned to clusters (59.6%).
+- **2,099** families classified as noise (40.4%).
+
+These figures describe the NLP sample only.
+
+## Features
+
+### Core analytics
+
+- OECD 2025-inspired AI patent identification reference files and classifier.
+- Project-specific six-category AI technology taxonomy.
+- CPC and evidence-based technology mapping references.
+- BigQuery-derived processed analytical snapshots.
+- Annual patent-family activity and technology comparisons.
+- Relative momentum scorecard and confidence indicators.
+- Technology diversification analysis using HHI and normalized Shannon entropy.
+- Streamlit dashboard with interactive tables, charts, and filters.
+
+### NLP patent exploration
+
+- Patent title and abstract preprocessing.
+- 384-dimensional, L2-normalized Sentence Transformer embeddings using `sentence-transformers/all-MiniLM-L6-v2`.
+- Semantic search using cosine similarity.
+- UMAP dimensionality reduction.
+- HDBSCAN clustering.
+- Cluster-level TF-IDF keywords and profiles.
+- Interactive 2D UMAP cluster visualization.
+- Patent-family inspection by cluster.
+
+Saved embeddings (approximately 7.6 MB) are included in the repository so semantic search can use the existing embeddings without regenerating them.
+
+## Setup
+
+Python 3.10+ is recommended.
+
+Clone the repository:
+
+```bash
+git clone https://github.com/Aswin-githubrep/patent-innovation-momentum-scorer.git
+cd patent-innovation-momentum-scorer
+```
+
+Create and activate a virtual environment.
+
+**Windows PowerShell**
 
 ```powershell
 python -m venv .venv
-.venv\\Scripts\\Activate.ps1
+.venv\Scripts\Activate.ps1
+```
+
+**macOS / Linux**
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+```
+
+Install dependencies:
+
+```bash
+python -m pip install --upgrade pip
 pip install -r requirements.txt
+```
+
+### Run the dashboard
+
+```bash
 streamlit run dashboard/app.py
 ```
 
-The dashboard reads local CSV snapshots from `data/processed/` and NLP outputs from `data/clusters/`. It does not connect to BigQuery at runtime and does not require BigQuery credentials.
+The dashboard reads the committed CSV snapshots from `data/processed/` and the NLP outputs from `data/clusters/` and `data/embeddings/`. It does not connect to BigQuery at runtime and does not require BigQuery credentials.
 
-## NLP workflow
+### Run tests
 
-The NLP workflow is designed for 5,200 patent families selected with up to 200 families per earliest publication year (2000–2025). The balanced sample supports exploratory comparison across years; it must not be used to estimate population-level patent volumes, technology prevalence, or global market share.
+```bash
+python -m pytest
+```
+
+The repository contains **27 tests** covering classification, preprocessing, embedding generation, semantic search, and clustering pipeline behaviour.
+
+The clustering tests check pipeline structure and output handling on synthetic data. They do not establish scientific validity or prove that the resulting clusters represent ground-truth technology categories.
+
+## NLP workflow and rebuilding artifacts
+
+The NLP workflow uses a year-balanced sample of 5,200 patent families, selected with up to 200 families per earliest publication year from 2000–2025.
 
 The processing sequence is:
 
-1. Clean patent titles and abstracts into `data/interim/pims\_nlp\_cleaned.csv`.
-2. Generate 384-dimensional, L2-normalized embeddings using `sentence-transformers/all-MiniLM-L6-v2`.
-3. Search patents by encoding a natural-language query and ranking cached document embeddings by cosine similarity.
-4. Reduce embeddings with UMAP and group dense regions using HDBSCAN.
-5. Extract cluster-level keywords with TF-IDF and display cluster profiles, a 2D UMAP projection, and example patent-family records in the dashboard.
+1. Clean patent titles and abstracts.
+2. Generate 384-dimensional, L2-normalized embeddings.
+3. Encode natural-language queries and rank cached document embeddings using cosine similarity.
+4. Reduce embeddings with UMAP and cluster dense regions using HDBSCAN.
+5. Extract cluster keywords using TF-IDF and display cluster profiles and example patent-family records.
 
-See [`docs/NLP\_WORKFLOW.md`](docs/NLP_WORKFLOW.md) for commands, generated artifacts, current run results, and interpretation limits.
+The cleaned corpus, `data/interim/pims_nlp_cleaned.csv`, is generated by the preprocessing step and is not committed to the repository. The dashboard does not require this intermediate file.
 
-### Rebuild NLP artifacts
+To rebuild NLP artifacts, run these commands from the repository root:
 
-Run these from the repository root. The input CSV is the exported year-balanced BigQuery sample.
-
-```powershell
-python -m src.nlp.preprocess\_patents --input data/raw/pims\_nlp\_sample.csv
-python -m src.nlp.generate\_embeddings
-python -m src.nlp.cluster\_patents
+```bash
+python -m src.nlp.preprocess_patents --input data/raw/pims_nlp_sample.csv
+python -m src.nlp.generate_embeddings
+python -m src.nlp.cluster_patents
+python -m src.nlp.validate_clusters
+python -m src.nlp.cluster_sensitivity
 ```
-
-Embedding generation downloads/loads the Sentence Transformer model and can take several minutes. Do not rerun it unless the cleaned corpus or model changes. Semantic search and clustering reuse the saved embeddings.
 
 Example semantic search:
 
-```powershell
-python -m src.nlp.semantic\_search --query "deep learning for image recognition" --top-k 10
+```bash
+python -m src.nlp.semantic_search --query "deep learning for image recognition" --top-k 10
 ```
 
-## Processed data
+Embedding generation loads the Sentence Transformer model and can take several minutes. The saved embeddings are already included, so rebuilding them is not required to use the existing semantic-search artifacts.
 
-|File|Description|
-|-|-|
-|`data/processed/pims\_final\_scorecard.csv`|Six-category provisional scorecard, including T6 status|
-|`data/processed/pims\_annual\_technology\_activity.csv`|Annual family and publication activity by technology, 2000–2025|
-|`data/processed/pims\_diversification\_metrics.csv`|Annual HHI and normalized Shannon entropy|
-|`data/processed/pims\_technology\_confidence.csv`|Mapping assignment counts, review counts and confidence labels|
-|`data/processed/pims\_annual\_family\_activity.csv`|Overall candidate-family annual activity series|
+See [`docs/NLP_WORKFLOW.md`](docs/NLP_WORKFLOW.md) for the detailed workflow, generated artifacts, configuration, and interpretation notes.
+
+## Cluster validation and sensitivity
+
+The baseline clustering configuration uses:
+
+- UMAP: 5 dimensions, `n_neighbors=15`, `min_dist=0`, cosine metric, random seed 42.
+- HDBSCAN: `min_cluster_size=20`, `min_samples=5`, Euclidean metric, EOM cluster selection.
+
+### Baseline cluster validation
+
+| Metric | Result |
+|---|---:|
+| Semantic clusters | 53 |
+| Clustered families | 3,101 |
+| Noise families | 2,099 |
+| Weighted purity | 81.69% |
+| Single-cluster majority-category reference | 48.49% |
+| Adjusted Rand Index (ARI) | 0.0553 |
+| Homogeneity | 0.6831 |
+| Completeness | 0.1751 |
+
+Weighted purity includes assigned multi-label families. ARI, homogeneity, and completeness use single-label, non-noise families only.
+
+The 48.49% reference is a single-cluster majority-category comparison, not a random-chance baseline.
+
+The results indicate that the semantic clusters are more concentrated in taxonomy categories than one mixed group. However, they are finer-grained than the six broad T1–T6 categories. This helps explain the relatively low ARI and completeness: individual broad categories can be distributed across multiple semantic clusters.
+
+Purity is not classification accuracy, and these metrics do not establish that the clusters are scientifically validated technology labels.
+
+### HDBSCAN sensitivity analysis
+
+The sensitivity experiment compares three `min_cluster_size` settings while keeping the shared UMAP projection and other HDBSCAN settings fixed.
+
+| `min_cluster_size` | Clusters | Noise (%) | Weighted purity (%) | Majority-category reference (%) | ARI | Homogeneity | Completeness |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 10 | 99 | 42.37 | 83.16 | 49.00 | 0.0382 | 0.7295 | 0.1594 |
+| 20 | 53 | 40.37 | 81.69 | 48.49 | 0.0553 | 0.6831 | 0.1751 |
+| 40 | 2 | 0.00 | 49.76 | 49.61 | -0.0001 | 0.0010 | 0.0526 |
+
+**Interpretation**
+
+- `min_cluster_size=10` produces more clusters and a higher noise share.
+- `min_cluster_size=40` collapses the sample into only two clusters, with very low homogeneity.
+- `min_cluster_size=20` is retained as a practical balance between cluster granularity and noise. It is not claimed to be mathematically optimal.
+- The results show sensitivity to HDBSCAN configuration. Purity, ARI, homogeneity, and completeness measure different aspects of agreement with the broad taxonomy.
+
+The NLP clustering is an exploratory semantic analysis. Cluster-level momentum scoring is not implemented.
 
 ## Score interpretation
 
 The current provisional momentum score is the equal-weight average of two cross-category percentile ranks:
 
-1. CAGR over the 2014–2023 endpoints (nine-year exponent in the calculation).
+1. CAGR over the 2014–2023 endpoints, using a nine-year exponent in the calculation.
 2. Change in mean annual fractional family activity between 2014–2018 and 2019–2023.
 
-This is a relative comparison within the current dataset, not a 0–100 absolute innovation measure. T6 is not scored because it has no mapped assignments. Citation impact is not included. Scores should be interpreted alongside mapping confidence and coverage.
+This is a relative comparison within the current dataset, not a 0–100 absolute innovation measure. With five scored categories, the displayed scores function effectively as relative ranks.
 
-\*\*Taxonomy version note:\*\* The taxonomy mapping was updated after the v1 scorecard snapshot. The scorecard was not recomputed; NLP validation uses the updated mapping.
+T6 is not scored because it has no mapped assignments. Citation impact is unavailable in the saved candidate table and is excluded from the score.
 
+Scores should be interpreted alongside mapping confidence, mapping coverage, and the limitations of the source data.
 
+## Limitations
 
-## Important limitations
-
-* Google Patents BigQuery records are publication-level records; family aggregation is required to avoid double counting related publications.
-* The candidate extraction is not the full source population. Counts in the candidate tables must not be described as all global patents.
-* The OECD AI identification approach was developed using PCT applications. Applying it to worldwide records requires coverage and language validation.
-* The project taxonomy is custom and should not be represented as an official OECD or WIPO taxonomy.
-* T3 (NLP) and T5 (Robotics) have high mapping-review rates in this snapshot. T6 has no mapped assignments; this is insufficient mapped evidence, not proof of no activity.
-* The review rate in the BigQuery confidence export is calculated over mapping-assignment rows. A publication may have multiple CPC assignments; it is not a unique-publication review rate.
-* 2024–2025 cohorts may be incomplete because of publication and family maturation. Do not interpret recent declines as real innovation declines.
-* Citation impact is unavailable in the saved candidate table and excluded from the score.
-* The NLP sample is year-balanced and not population-representative. Cluster counts and shares describe this sample only.
-* HDBSCAN may label records as noise when they do not belong to sufficiently dense groups. Noise does not mean a patent is invalid or irrelevant.
-* UMAP is an exploratory 2D projection. Visual distances and cluster separation should not be interpreted as precise quantitative similarity measurements.
-* TF-IDF keywords are automatically generated descriptors, not manually validated technology labels.
-* Semantic similarity scores are ranking signals, not probabilities, classification confidence, or legal assessments of patent similarity.
-* BigQuery query logic and outputs should be retained in the project workspace. The repository contains local snapshots, not the full 2.76-million-row candidate table.
-* Family counts in the confidence export cover all assigned families in the family-level mapping table, while annual activity covers only families with priority years from 2000 through 2025. Families outside that analysis window are excluded from annual trends.
-
-
-
-\### NLP Cluster Validation
-
-
-
-The baseline HDBSCAN configuration (`min\_cluster\_size=20`) produced 53 clusters, with 3,101 of 5,200 families clustered and 2,099 classified as noise.
-
-
-
-\- Weighted purity: \*\*81.69%\*\*, compared with a \*\*48.49%\*\* single-cluster majority-category reference.
-
-\- ARI: \*\*0.0553\*\*
-
-\- Homogeneity: \*\*0.6831\*\*
-
-\- Completeness: \*\*0.1751\*\*
-
-
-
-Purity includes assigned multi-label families; ARI, homogeneity and completeness use single-label, non-noise families only. The results indicate category concentration within clusters but limited overall alignment with the broad T1–T6 taxonomy.
-
-
-
-The NLP dataset is a year-balanced exploratory sample, not the full patent population. It is used for semantic analysis and clustering, not for estimating population-level patent volumes or technology momentum.
-
-The test suite covers AI patent classification, preprocessing, embedding generation, semantic search, and the clustering pipeline (`tests/test\_cluster\_patents.py`).
-
-Clustering was also executed successfully on the 5,200-family sample, and the generated dashboard visualization and cluster inspection table were manually checked.
-
-
-
-## Reproducibility and repository hygiene
-
-* Reference CSVs are in `data/reference/ai\_patent\_reference\_v2/`.
-* Python scripts are under `src/processing/`, `src/analysis/`, and `src/nlp/`.
-* Dashboard inputs for the momentum analysis are versioned CSV snapshots in `data/processed/`.
-* NLP sample, cleaned corpus, embeddings, and cluster outputs are stored under `data/raw/`, `data/interim/`, `data/embeddings/`, and `data/clusters/`.
-* Do not commit `.env`, EPO credentials, raw backfiles, or large raw XML extracts.
-* Preserve the generated NLP artifacts if the dashboard is expected to display the NLP section without rerunning the pipeline.
+- The BigQuery candidate extraction is not a complete worldwide patent census. Candidate counts must not be described as all global patents.
+- The OECD AI identification approach was developed using PCT applications. Applying it to worldwide records requires coverage and language validation.
+- The six-category technology taxonomy is project-specific, not an official OECD or WIPO taxonomy.
+- T3 and T5 have low mapping confidence in this snapshot. T6 has no mapped assignments; this indicates insufficient mapped evidence, not an absence of real-world innovation.
+- Mapping review rates are calculated over mapping-assignment rows, not unique publications. A publication may have multiple CPC assignments.
+- The 2024–2025 cohorts may be incomplete because of publication and family maturation. Recent declines should not automatically be interpreted as real declines in innovation.
+- Citation impact is unavailable and excluded from the scorecard.
+- The NLP sample is year-balanced and not population-representative. Its cluster counts and shares cannot be used to estimate population-level patent volumes, technology prevalence, or momentum.
+- HDBSCAN noise indicates that records were not assigned to sufficiently dense clusters; it does not mean that a patent is invalid or irrelevant.
+- UMAP is an exploratory projection. Visual distances and cluster separation are not precise quantitative similarity measurements.
+- TF-IDF keywords are automatically generated descriptors, not manually validated technology labels.
+- Semantic similarity scores are ranking signals, not probabilities, classification confidence, or legal assessments of patent similarity.
+- Family counts in the confidence export cover all assigned families in the family-level mapping table. Annual activity covers only families with priority years from 2000 through 2025.
+- Only the candidate-extraction SQL is preserved in `sql/pims_bigquery_oecd_candidate_extraction.sql`. Downstream BigQuery transformations were run interactively and are not preserved as one end-to-end script. The files under `data/processed/` are exported analytical snapshots. See [`sql/README.md`](sql/README.md).
 
 ## Repository layout
 
 ```text
 .
-├── dashboard/app.py
+├── dashboard/
+│   └── app.py
 ├── data/
 │   ├── raw/
-│   ├── interim/
 │   ├── processed/
 │   ├── reference/
 │   ├── embeddings/
 │   └── clusters/
 ├── docs/
-│   ├── historical\_pilot/
-│   └── NLP\_WORKFLOW.md
+│   ├── historical_pilot/
+│   ├── NLP_WORKFLOW.md
+│   ├── PIMS_v1_release_notes.md
+│   ├── data_dictionary.md
+│   └── technology_taxonomy.md
+├── sql/
 ├── src/
 │   ├── analysis/
 │   ├── nlp/
 │   └── processing/
-├── sql/
 ├── tests/
 ├── .gitignore
 ├── README.md
 └── requirements.txt
 ```
 
+The `data/interim/` directory is generated locally during preprocessing and is not committed.
+
+## Data sources and references
+
+- **Google Patents Public Data on BigQuery** — source for the candidate patent records and analytical snapshots used by PIMS.
+- **Dernis et al. (2025), OECD** — AI patent identification methodology and reference: [https://doi.org/10.1787/d17e9a1a-en](https://doi.org/10.1787/d17e9a1a-en).
+- **Sentence-BERT** — sentence and document embeddings used for semantic search.
+- **UMAP** — dimensionality reduction used in the clustering workflow.
+- **HDBSCAN** — density-based clustering used to group patent-family embeddings.
+
+Check the dataset's license and attribution terms before reusing or redistributing source data. The project's code license does not establish the license of third-party datasets.
+
+## License
+
+The project code is released under the MIT License. See [`LICENSE`](LICENSE).
+
+Third-party datasets and source material remain subject to their own license and attribution terms.
+
+## Author
+
+**Aswin** — [GitHub](https://github.com/Aswin-githubrep)
