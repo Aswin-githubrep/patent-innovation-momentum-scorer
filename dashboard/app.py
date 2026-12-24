@@ -57,7 +57,18 @@ view = view.rename(columns={
     "cagr_pct": "CAGR (%)", "recent_activity_change_pct": "Recent activity change (%)",
     "assigned_families": "Assigned families", "confidence_status": "Mapping confidence", "score_status": "Score status"
 })
-st.dataframe(view, use_container_width=True, hide_index=True)
+
+# Format display values only; the source scorecard remains unchanged.
+for column in ["Relative score (0–100)", "CAGR (%)", "Recent activity change (%)"]:
+    view[column] = view[column].map(lambda value: f"{value:.1f}" if pd.notna(value) else "—")
+view["Assigned families"] = view["Assigned families"].map(
+    lambda value: f"{int(value):,}" if pd.notna(value) else "—"
+)
+for column in ["Mapping confidence", "Score status"]:
+    view[column] = view[column].map(
+        lambda value: str(value).replace("_", " ").title() if pd.notna(value) else "—"
+    )
+st.dataframe(view, width="stretch", hide_index=True)
 
 if not ranked.empty:
     fig = px.bar(
@@ -91,7 +102,7 @@ if not ranked.empty:
         autorange="reversed"
     )
 
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
 st.subheader("Annual technology activity")
 
@@ -130,15 +141,23 @@ selected = st.multiselect(
 
 trend = annual[annual["technology"].isin(selected)].copy()
 
+metric_labels = {
+    "fractional_families": "Fractional families",
+    "distinct_families": "Distinct families",
+    "publications": "Publications",
+}
 metric = st.radio(
     "Activity measure",
-    ["fractional_families", "distinct_families", "publications"],
+    list(metric_labels),
+    format_func=lambda value: metric_labels[value],
     horizontal=True
 )
+metric_label = metric_labels[metric]
 fig = px.line(trend, x="priority_year", y=metric, color="technology", markers=False,
-              labels={"priority_year": "Priority year", metric: metric.replace("_", " ").title(), "technology": "Technology"},
-              title=f"Annual activity by technology — {metric.replace('_', ' ').title()}")
-st.plotly_chart(fig, use_container_width=True)
+              labels={"priority_year": "Priority year", metric: metric_label, "technology": "Technology"},
+              title=f"Annual activity by technology — {metric_label}")
+st.plotly_chart(fig, width="stretch")
+st.caption("2024–2025 are incomplete due to publication lag.")
 st.caption("Fractional family counts allocate each multi-category family equally across its assigned categories.")
 
 left, right = st.columns(2)
@@ -148,11 +167,11 @@ with left:
         fig = go.Figure()
         fig.add_trace(go.Scatter(x=diversification["priority_year"], y=diversification["hhi"], name="HHI", mode="lines"))
         fig.update_layout(xaxis_title="Priority year", yaxis_title="HHI", title="Technology concentration (HHI)")
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
         fig2 = px.line(diversification, x="priority_year", y="normalized_entropy", markers=True,
                        labels={"priority_year": "Priority year", "normalized_entropy": "Normalized Shannon entropy"},
                        title="Normalized Shannon entropy")
-        st.plotly_chart(fig2, use_container_width=True)
+        st.plotly_chart(fig2, width="stretch")
     else:
         st.info("Diversification data not found.")
 with right:
@@ -178,10 +197,33 @@ with right:
                 "confidence_status"
             ] if c in conf_view.columns
         ]
+        conf_view = conf_view.rename(columns={
+            "technology_id": "ID",
+            "technology": "Technology",
+            "assigned_families": "Assigned families",
+            "review_assignments": "Review assignment rows",
+            "review_rate_pct": "Review rate (%)",
+            "confidence_status": "Mapping confidence",
+        })
+        for column in ["Assigned families", "Review assignment rows"]:
+            if column in conf_view.columns:
+                conf_view[column] = conf_view[column].map(
+                    lambda value: f"{int(value):,}" if pd.notna(value) else "—"
+                )
+        if "Mapping confidence" in conf_view.columns:
+            conf_view["Mapping confidence"] = conf_view["Mapping confidence"].map(
+                lambda value: str(value).replace("_", " ").title() if pd.notna(value) else "—"
+            )
+        display_cols = [
+            {"technology_id": "ID", "technology": "Technology", "assigned_families": "Assigned families",
+             "review_assignments": "Review assignment rows", "review_rate_pct": "Review rate (%)",
+             "confidence_status": "Mapping confidence"}[column]
+            for column in conf_cols
+        ]
 
         st.dataframe(
-            conf_view[conf_cols],
-            use_container_width=True,
+            conf_view[display_cols],
+            width="stretch",
             hide_index=True
         )
 
@@ -196,7 +238,7 @@ with right:
 if not family.empty:
     st.subheader("Candidate AI family activity (overall)")
     fig = px.bar(family, x="priority_year", y="patent_families", labels={"priority_year": "Priority year", "patent_families": "Candidate AI families"})
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
     st.caption("This is the candidate-family series from the BigQuery extraction; it is not the same as the mapped technology-family series.")
 
 with st.expander("Methodology, caveats and interpretation"):
@@ -272,8 +314,14 @@ else:
     n1, n2, n3, n4 = st.columns(4)
     n1.metric("Patent families in sample", f"{len(cluster_points):,}")
     n2.metric("Semantic clusters", f"{cluster_count:,}")
-    n3.metric("Assigned to clusters", f"{assigned_count:,}", f"{assigned_count / len(cluster_points):.1%}")
-    n4.metric("HDBSCAN noise", f"{noise_count:,}", f"{noise_count / len(cluster_points):.1%}")
+    n3.metric(
+        f"Assigned to clusters ({assigned_count / len(cluster_points):.1%})",
+        f"{assigned_count:,}"
+    )
+    n4.metric(
+        f"HDBSCAN noise ({noise_count / len(cluster_points):.1%})",
+        f"{noise_count:,}"
+    )
 
     st.caption(
         "The NLP workflow uses a year-balanced sample, not the full BigQuery corpus. "
@@ -301,7 +349,7 @@ else:
                 "year_max": "Last year",
                 "cluster_keywords": "TF-IDF keywords"
             }),
-            use_container_width=True,
+            width="stretch",
             hide_index=True,
             height=360
         )
@@ -349,7 +397,7 @@ else:
             )
             fig_cluster.update_traces(marker={"size": 6, "opacity": 0.75})
             fig_cluster.update_layout(height=600, coloraxis_colorbar={"title": "Cluster ID"})
-            st.plotly_chart(fig_cluster, use_container_width=True)
+            st.plotly_chart(fig_cluster, width="stretch")
         else:
             st.info("No patent families match this selection.")
 
@@ -384,6 +432,6 @@ else:
             "family_year": "Family year",
             "document_preview": "Title / abstract preview"
         }),
-        use_container_width=True,
+        width="stretch",
         hide_index=True
     )
