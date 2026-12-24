@@ -1,0 +1,157 @@
+technology_id,technology,priority_year,fractional_families,distinct_families,publications
+T1,Machine Learning & AI Algorithms,2000,348.5,357,1445
+T1,Machine Learning & AI Algorithms,2001,360.5,370,1506
+T1,Machine Learning & AI Algorithms,2002,378.0,385,1660
+T1,Machine Learning & AI Algorithms,2003,340.5,350,1455
+T1,Machine Learning & AI Algorithms,2004,380.5,391,1889
+T1,Machine Learning & AI Algorithms,2005,485.5,505,2104
+T1,Machine Learning & AI Algorithms,2006,547.66666666666663,561,2355
+T1,Machine Learning & AI Algorithms,2007,632.5,642,2935
+T1,Machine Learning & AI Algorithms,2008,708.0,719,2625
+T1,Machine Learning & AI Algorithms,2009,721.5,746,3117
+T1,Machine Learning & AI Algorithms,2010,835.83333333333337,881,4438
+T1,Machine Learning & AI Algorithms,2011,1046.8333333333333,1078,4937
+T1,Machine Learning & AI Algorithms,2012,1457.1666666666665,1496,7147
+T1,Machine Learning & AI Algorithms,2013,1975.8333333333333,2045,8762
+T1,Machine Learning & AI Algorithms,2014,2521.5,2656,11130
+T1,Machine Learning & AI Algorithms,2015,3805.5,4065,17891
+T1,Machine Learning & AI Algorithms,2016,7983.16666666667,8694,32969
+T1,Machine Learning & AI Algorithms,2017,14738.666666666659,16520,61090
+T1,Machine Learning & AI Algorithms,2018,24139.333333333292,27618,94028
+T1,Machine Learning & AI Algorithms,2019,37934.083333333416,43443,127007
+T1,Machine Learning & AI Algorithms,2020,58859.33333333327,68750,168543
+T1,Machine Learning & AI Algorithms,2021,73864.666666666584,83445,174992
+T1,Machine Learning & AI Algorithms,2022,68757.333333333314,80034,145279
+T1,Machine Learning & AI Algorithms,2023,88124.833333333256,105374,149642
+T1,Machine Learning & AI Algorithms,2024,112136.83333333333,132838,176684
+T1,Machine Learning & AI Algorithms,2025,88223.6666666666,103251,123052
+T2,Computer Vision,2000,386.5,393,1541
+T2,Computer Vision,2001,428.0,437,1940
+T2,Computer Vision,2002,464.5,472,2033
+T2,Computer Vision,2003,486.5,496,2153
+T2,Computer Vision,2004,631.0,640,2673
+T2,Computer Vision,2005,729.5,746,3319
+T2,Computer Vision,2006,836.16666666666674,849,3322
+T2,Computer Vision,2007,928.5,939,3458
+T2,Computer Vision,2008,1108.0,1120,4477
+T2,Computer Vision,2009,1138.0,1157,4518
+T2,Computer Vision,2010,1257.8333333333333,1301,5889
+T2,Computer Vision,2011,1515.3333333333333,1546,6580
+T2,Computer Vision,2012,1869.666666666667,1905,8082
+T2,Computer Vision,2013,2309.333333333333,2373,10259
+T2,Computer Vision,2014,3242.5,3361,13361
+T2,Computer Vision,2015,4195.333333333333,4451,18045
+T2,Computer Vision,2016,6586.8333333333358,7273,24856
+T2,Computer Vision,2017,10543.166666666675,12256,38467
+T2,Computer Vision,2018,15662.499999999978,18982,57983
+T2,Computer Vision,2019,21008.083333333292,26332,70680
+T2,Computer Vision,2020,26465.833333333336,35815,85185
+T2,Computer Vision,2021,23338.166666666646,32257,72063
+T2,Computer Vision,2022,29288.000000000007,40003,70788
+T2,Computer Vision,2023,38368.33333333335,54855,78194
+T2,Computer Vision,2024,40948.000000000022,60681,82041
+T2,Computer Vision,2025,25523.999999999993,39834,48015
+T3,Natural Language Processing,2000,37.5,38,96
+T3,Natural Language Processing,2001,39.0,40,127
+T3,Natural Language Processing,2002,37.5,39,146
+T3,Natural Language Processing,2003,43.5,45,171
+T3,Natural Language Processing,2004,34.5,35,77
+T3,Natural Language Processing,2005,37.5,38,98
+T3,Natural Language Processing,2006,61.333333333333336,65,239
+T3,Natural Language Processing,2007,76.0,77,262
+T3,Natural Language Processing,2008,56.0,58,155
+T3,Natural Language Processing,2009,45.0,49,120
+T3,Natural Language Processing,2010,68.5,72,218
+T3,Natural Language Processing,2011,72.333333333333329,76,222
+T3,Natural Language Processing,2012,114.5,124,379
+T3,Natural Language Processing,2013,146.0,163,501
+T3,Natural Language Processing,2014,196.0,234,736
+T3,Natural Language Processing,2015,251.5,296,776
+T3,Natural Language Processing,2016,417.5,491,1271
+T3,Natural Language Processing,2017,532.66666666666674,651,1500
+T3,Natural Language Processing,2018,795.00000000000023,1000,2248
+T3,Natural Language Processing,2019,607.91666666666674,820,1949
+T3,Natural Language Processing,2020,1366.333333333333,1956,4128
+T3,Natural Language Processing,2021,1750.3333333333335,2449,4610
+T3,Natural Language Processing,2022,1539.0,2148,3504
+T3,Natural Language Processing,2023,2269.8333333333339,3144,4463
+T3,Natural Language Processing,2024,2295.1666666666674,3381,4442
+T3,Natural Language Processing,2025,1245.9999999999998,2020,2352
+T4,Speech & Audio Intelligence,2000,12.0,14,52
+T4,Speech & Audio Intelligence,2001,10.5,11,59
+T4,Speech & Audio Intelligence,2002,9.0,10,32
+T4,Speech & Audio Intelligence,2003,6.5,8,38
+T4,Speech & Audio Intelligence,2004,9.0,10,47
+T4,Speech & Audio Intelligence,2005,13.5,14,38
+T4,Speech & Audio Intelligence,2006,20.833333333333332,25,265
+T4,Speech & Audio Intelligence,2007,15.0,17,126
+T4,Speech & Audio Intelligence,2008,11.5,13,52
+T4,Speech & Audio Intelligence,2009,16.0,19,72
+T4,Speech & Audio Intelligence,2010,14.333333333333332,19,85
+T4,Speech & Audio Intelligence,2011,16.5,18,61
+T4,Speech & Audio Intelligence,2012,31.0,35,85
+T4,Speech & Audio Intelligence,2013,36.5,48,162
+T4,Speech & Audio Intelligence,2014,46.5,60,262
+T4,Speech & Audio Intelligence,2015,37.0,53,296
+T4,Speech & Audio Intelligence,2016,62.166666666666671,86,393
+T4,Speech & Audio Intelligence,2017,123.16666666666669,186,923
+T4,Speech & Audio Intelligence,2018,154.58333333333337,241,1062
+T4,Speech & Audio Intelligence,2019,166.91666666666669,254,938
+T4,Speech & Audio Intelligence,2020,111.66666666666664,184,647
+T4,Speech & Audio Intelligence,2021,89.5,139,408
+T4,Speech & Audio Intelligence,2022,72.666666666666657,111,313
+T4,Speech & Audio Intelligence,2023,71.833333333333343,112,184
+T4,Speech & Audio Intelligence,2024,42.666666666666671,59,86
+T4,Speech & Audio Intelligence,2025,12.666666666666666,25,27
+T5,Robotics & Autonomous Systems,2000,1.5,2,7
+T5,Robotics & Autonomous Systems,2001,4.0,5,16
+T5,Robotics & Autonomous Systems,2002,7.0,8,17
+T5,Robotics & Autonomous Systems,2003,10.0,12,29
+T5,Robotics & Autonomous Systems,2004,13.0,14,65
+T5,Robotics & Autonomous Systems,2005,13.0,16,90
+T5,Robotics & Autonomous Systems,2006,14.0,16,58
+T5,Robotics & Autonomous Systems,2007,16.0,18,57
+T5,Robotics & Autonomous Systems,2008,17.5,20,51
+T5,Robotics & Autonomous Systems,2009,19.5,25,55
+T5,Robotics & Autonomous Systems,2010,29.5,35,124
+T5,Robotics & Autonomous Systems,2011,45.0,48,118
+T5,Robotics & Autonomous Systems,2012,75.666666666666657,86,332
+T5,Robotics & Autonomous Systems,2013,90.333333333333329,103,434
+T5,Robotics & Autonomous Systems,2014,169.5,192,729
+T5,Robotics & Autonomous Systems,2015,258.66666666666663,299,1253
+T5,Robotics & Autonomous Systems,2016,504.33333333333337,596,2355
+T5,Robotics & Autonomous Systems,2017,774.33333333333337,961,3436
+T5,Robotics & Autonomous Systems,2018,810.58333333333371,1049,3534
+T5,Robotics & Autonomous Systems,2019,1091.9999999999995,1400,4095
+T5,Robotics & Autonomous Systems,2020,849.83333333333348,1054,2785
+T5,Robotics & Autonomous Systems,2021,786.33333333333348,965,2388
+T5,Robotics & Autonomous Systems,2022,784.00000000000011,922,1799
+T5,Robotics & Autonomous Systems,2023,559.66666666666674,673,1028
+T5,Robotics & Autonomous Systems,2024,425.83333333333326,517,716
+T5,Robotics & Autonomous Systems,2025,203.66666666666671,263,308
+T6,AI Applications & Hardware,2000,0.0,0,0
+T6,AI Applications & Hardware,2001,0.0,0,0
+T6,AI Applications & Hardware,2002,0.0,0,0
+T6,AI Applications & Hardware,2003,0.0,0,0
+T6,AI Applications & Hardware,2004,0.0,0,0
+T6,AI Applications & Hardware,2005,0.0,0,0
+T6,AI Applications & Hardware,2006,0.0,0,0
+T6,AI Applications & Hardware,2007,0.0,0,0
+T6,AI Applications & Hardware,2008,0.0,0,0
+T6,AI Applications & Hardware,2009,0.0,0,0
+T6,AI Applications & Hardware,2010,0.0,0,0
+T6,AI Applications & Hardware,2011,0.0,0,0
+T6,AI Applications & Hardware,2012,0.0,0,0
+T6,AI Applications & Hardware,2013,0.0,0,0
+T6,AI Applications & Hardware,2014,0.0,0,0
+T6,AI Applications & Hardware,2015,0.0,0,0
+T6,AI Applications & Hardware,2016,0.0,0,0
+T6,AI Applications & Hardware,2017,0.0,0,0
+T6,AI Applications & Hardware,2018,0.0,0,0
+T6,AI Applications & Hardware,2019,0.0,0,0
+T6,AI Applications & Hardware,2020,0.0,0,0
+T6,AI Applications & Hardware,2021,0.0,0,0
+T6,AI Applications & Hardware,2022,0.0,0,0
+T6,AI Applications & Hardware,2023,0.0,0,0
+T6,AI Applications & Hardware,2024,0.0,0,0
+T6,AI Applications & Hardware,2025,0.0,0,0

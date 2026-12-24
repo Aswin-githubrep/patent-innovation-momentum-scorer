@@ -1,0 +1,23 @@
+{
+  "experiment": "HDBSCAN min_cluster_size sensitivity",
+  "documents": 5200,
+  "embedding_dimensions": 384,
+  "umap": {
+    "projection_dimensions": 5,
+    "n_neighbors": 15,
+    "min_dist": 0.0,
+    "metric": "cosine",
+    "random_state": 42,
+    "fit_count": 1
+  },
+  "hdbscan": {
+    "min_cluster_sizes": [
+      10,
+      20,
+      40
+    ],
+    "min_samples": 5,
+    "metric": "euclidean",
+    "cluster_selection_method": "eom"
+  }
+}

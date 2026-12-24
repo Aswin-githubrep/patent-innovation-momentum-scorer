@@ -1,0 +1,7 @@
+technology_id,technology,publication_assignments,candidate_families,assigned_families,direct_assignments,contextual_assignments,review_assignments,review_rate_pct,confidence_status
+T1,Machine Learning & AI Algorithms,3545193,688401,688331,3530610,3991,10592,0.29877075803771475,PRELIMINARY_HIGH_CONFIDENCE
+T2,Computer Vision,2271718,354774,351553,2254500,1029,16189,0.71263246582542372,PRELIMINARY_HIGH_CONFIDENCE
+T3,Natural Language Processing,490884,135169,19583,801,84862,405221,82.549237701778836,LOW_CONFIDENCE
+T4,Speech & Audio Intelligence,7428,1801,1801,7428,0,0,0.0,PRELIMINARY_HIGH_CONFIDENCE
+T5,Robotics & Autonomous Systems,229770,31154,9308,0,98720,131050,57.035296165730955,LOW_CONFIDENCE
+T6,AI Applications & Hardware,0,0,0,0,0,0,,INSUFFICIENT_DATA

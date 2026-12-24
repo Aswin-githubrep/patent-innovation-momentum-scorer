@@ -1,0 +1,55 @@
+﻿cluster_id,document_count,year_min,year_max,cluster_keywords
+-1,2099,2000,2025,noise
+0,106,2000,2023,data | image | watermark | information | digital | signal | method | content
+1,38,2001,2025,gesture | recognition | image | user | hand | method | information | object
+2,109,2000,2025,face | image | recognition | method | detection | data | facial | feature
+3,50,2000,2025,fingerprint | biometric | image | authentication | method | data | device | information
+4,22,2000,2025,signal | measurement | method | data | blood | signals | cardiac | physiological
+5,48,2000,2025,model | data | method | drug | prediction | protein | patient | based
+6,58,2000,2025,medical | data | information | module | patient | diagnosis | health | based
+7,20,2001,2025,user | information | unit | face | store | image | device | article
+8,78,2002,2025,unmanned | vehicle | aerial | aerial vehicle | unmanned aerial | uav | method | control
+9,28,2001,2025,image | detection | target | method | module | flame | set | model
+10,50,2000,2025,image | defect | detection | surface | method | defects | model | based
+11,51,2000,2025,image | network | model | method | neural | neural network | data | training
+12,78,2007,2025,image | network | method | based | classification | sensing | remote | remote sensing
+13,30,2001,2025,target | tracking | object | method | image | model | based | template
+14,35,2000,2025,processing | information | unit | information processing | data | apparatus | device | state
+15,90,2000,2025,video | object | image | detection | method | feature | data | model
+16,128,2000,2025,neural | network | neural network | neuron | output | input | data | method
+17,21,2004,2025,traffic | vehicle | model | data | network | path | prediction | method
+18,74,2000,2025,vehicle | collision | information | autonomous | method | unit | target | device
+19,59,2001,2025,image | vehicle | unit | camera | object | method | lane | information
+20,20,2000,2021,character | recognition | information | pattern | string | method | using | device
+21,156,2000,2025,data | method | model | learning | training | set | feature | classification
+22,121,2000,2025,user | information | data | recommendation | method | based | product | content
+23,29,2000,2025,data | time | detection | method | sequence | network | temporal | model
+24,56,2004,2025,data | risk | method | model | target | information | module | network
+25,20,2000,2025,virtual | information | user | agent | personal | device | robot | assistant
+26,34,2000,2025,edge | processing | contour | line | detection | image processing | device | points
+27,75,2000,2025,image | text | character | document | data | recognition | information | character recognition
+28,53,2000,2024,image | recognition | data | feature | method | image recognition | object | device
+29,42,2000,2025,image | images | feature | information | retrieval | semantic | method | data
+30,58,2000,2024,optimization | algorithm | method | genetic | solution | population | genetic algorithm | using
+31,29,2001,2020,information | content | advertisement | digital | file | method | message | electronic
+32,84,2000,2024,data | rule | rules | expert | based | model | method | information
+33,35,2005,2025,data | prediction | temperature | model | network | reservoir | landslide | water
+34,40,2001,2024,data | knowledge | information | method | graph | ontology | engine | based
+35,20,2002,2025,method | model | data | steel | design | gas | optimization | performance
+36,47,2003,2025,power | wind | energy | data | model | wind power | load | based
+37,23,2000,2024,user | language | data | information | natural | natural language | message | conversation
+38,97,2000,2025,translation | language | text | word | natural | method | natural language | sentence
+39,92,2000,2025,voice | data | text | speech | recognition | user | signal | method
+40,32,2002,2025,equipment | power | data | fault | operation | method | time | monitoring
+41,34,2004,2025,fault | diagnosis | data | model | set | transformer | detection | network
+42,52,2001,2025,text | document | data | method | model | set | documents | analysis
+43,50,2000,2018,query | question | language | search | natural | natural language | data | documents
+44,53,2001,2025,image | data | segmentation | method | region | set | images | model
+45,129,2000,2025,image | processing | data | medical | images | method | image processing | cell
+46,37,2000,2025,dimensional | object | data | image | model | point | method | 3d
+47,25,2001,2025,image | unit | dimensional | object | information | virtual | point | camera
+48,35,2000,2023,image | data | pixel | block | circuit | processing | unit | values
+49,24,2000,2021,depth | processing | object | image processing | lighting | value | depth image | method
+50,182,2000,2023,processing | color | pixel | data | image processing | unit | method | image data
+51,27,2000,2018,image | processing | image processing | network | server | display | images | data
+52,117,2000,2020,unit | image processing | data | apparatus | processing apparatus | image data | information | images

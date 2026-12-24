@@ -1,0 +1,8 @@
+﻿item,value,notes
+OECD reference,"Dernis et al., Identifying emerging AI technologies using patent data: A semi-automated approach",2025-09-24
+DOI,10.1787/d17e9a1a-en,
+Core AI CPC groups,5,All patents in these groups qualify under the OECD revised methodology
+AI-related CPC groups,95,At least one OECD AI keyword required in title or abstract
+Keyword vocabulary,274 reported by OECD,Exact full keyword extraction is a separate next validation task; not included in this v1 package
+Important limitation,OECD methodology developed using PCT patent applications,Applying it to DOCDB worldwide records requires local coverage and language validation
+Licence,OECD report CC BY 4.0,Attribute OECD; check third-party material separately

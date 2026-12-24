@@ -1,0 +1,86 @@
+﻿technology_id,term
+T1,machine learning
+T1,deep learning
+T1,neural network
+T1,neural networks
+T1,reinforcement learning
+T1,supervised learning
+T1,unsupervised learning
+T1,continual learning
+T1,spiking neural network
+T1,large language model
+T1,language model
+T1,transformer model
+T1,artificial intelligence algorithm
+T2,object detection
+T2,image recognition
+T2,visual recognition
+T2,computer vision
+T2,image segmentation
+T2,video analysis
+T2,scene understanding
+T2,visual tracking
+T2,face recognition
+T2,medical image analysis
+T3,natural language processing
+T3,natural language understanding
+T3,text classification
+T3,text generation
+T3,machine translation
+T3,question answering
+T3,information extraction
+T3,document understanding
+T3,sentiment analysis
+T3,language understanding
+T3,large language models
+T3,LLM
+T3,LLMs
+T3,natural language interface
+T3,conversational language model
+T3,human-machine language interaction
+T4,speech recognition
+T4,speech synthesis
+T4,speech enhancement
+T4,speaker recognition
+T4,audio classification
+T4,audio event detection
+T4,speech processing
+T4,voice activity detection
+T4,speech-to-text
+T4,text-to-speech
+T5,autonomous driving
+T5,self-driving vehicle
+T5,autonomous vehicle
+T5,autonomous navigation
+T5,vehicle trajectory planning
+T5,driving task planning
+T5,driving assistance
+T5,robotic manipulation
+T5,robot navigation
+T5,mobile robot
+T5,robot control
+T5,collision avoidance
+T5,intelligent traffic management
+T5,adaptive traffic control
+T5,traffic prediction
+T5,autonomous robot
+T5,intelligent driving
+T5,obstacle avoidance
+T5,driver assistance
+T5,advanced driver assistance system
+T5,adaptive cruise control
+T5,autonomous vehicle control
+T5,vehicle path planning
+T5,automated driving
+T6,AI accelerator
+T6,neural processing unit
+T6,neuromorphic processor
+T6,AI inference hardware
+T6,hardware accelerator
+T6,AI-based medical diagnosis
+T6,AI-assisted diagnosis
+T6,drug discovery using machine learning
+T6,computational drug discovery
+T6,AI-based disease prediction
+T6,precision agriculture using machine learning
+T6,AI-based manufacturing

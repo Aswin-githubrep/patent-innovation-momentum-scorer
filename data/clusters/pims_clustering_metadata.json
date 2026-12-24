@@ -1,0 +1,11 @@
+{
+  "documents": 5200,
+  "clusters_excluding_noise": 53,
+  "noise_documents": 2099,
+  "min_cluster_size": 20,
+  "min_samples": 5,
+  "umap_metric": "cosine",
+  "hdbscan_metric": "euclidean",
+  "random_state": 42,
+  "keyword_method": "cluster-level TF-IDF"
+}

@@ -1,0 +1,43 @@
+```gitignore
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Python cache and virtual environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Large raw source files
+data/raw/*
+!data/raw/pims_nlp_sample.csv
+
+# Intermediate and generated files
+data/interim/*
+data/embeddings/*
+!data/embeddings/pims_embedding_manifest.csv
+!data/embeddings/pims_embedding_metadata.json
+!data/embeddings/pims_patent_embeddings.npy
+
+# Keep the clustering outputs required by the dashboard
+# (Do not ignore data/clusters/)
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Archives
+*.zip
+*.xml
+
+# Local legacy backups
+src/processing/*_original.py
+src/processing/original_*.py
+data/reference/ai_patent_reference_v2/*_backup.csv
+```

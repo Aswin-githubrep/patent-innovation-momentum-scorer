@@ -1,0 +1,6 @@
+﻿classification_system,classification_code,ai_group,keyword_required,description,source,source_version
+CPC,G06N3,core_ai,False,Computing arrangements based on biological models,"OECD (2025), Table 3.1 / revised methodology",OECD-2025-09
+CPC,G06N5,core_ai,False,Computing arrangements using knowledge-based models,"OECD (2025), Table 3.1 / revised methodology",OECD-2025-09
+CPC,G06N7,core_ai,False,Computing arrangements based on specific mathematical models,"OECD (2025), Table 3.1 / revised methodology",OECD-2025-09
+CPC,G06N20,core_ai,False,Machine learning,"OECD (2025), Table 3.1 / revised methodology",OECD-2025-09
+CPC,G06F18,core_ai,False,Electric digital data processing: pattern recognition,"OECD (2025), Table 3.1 / revised methodology",OECD-2025-09

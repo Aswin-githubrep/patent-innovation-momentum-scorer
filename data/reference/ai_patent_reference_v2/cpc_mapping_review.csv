@@ -1,0 +1,17 @@
+cpc_group,observed_family_count,technical_description,proposed_technology_id,review_status,decision_rationale,source
+B60W60,12,Autonomous road vehicle drive control,T5,APPROVED_CONTEXTUAL,Vehicle autonomy application,Official CPC B60W
+B60W2554,8,Vehicle surroundings information,T5,REVIEW,Vehicle perception and surroundings information,Official CPC B60W
+B60W2050,8,Vehicle control system details,T5,REVIEW,Vehicle control application,Official CPC B60W
+B60W2540,7,Vehicle control parameters,T5,REVIEW,Vehicle control application,Official CPC B60W
+B60W2520,6,Vehicle control indexing,T5,REVIEW,Confirm exact subgroup meaning,Official CPC B60W
+B60W2556,6,Vehicle control indexing,T5,REVIEW,Confirm exact subgroup meaning,Official CPC B60W
+B60K35,6,Vehicle instrumentation and dashboards,,UNMAPPED,Not sufficient evidence of AI technology,Official CPC B60K
+B60W10,5,Control of multiple vehicle sub-units,T5,REVIEW,Vehicle control application,Official CPC B60W
+B60W2420,5,Vehicle control indexing,T5,REVIEW,Confirm exact subgroup meaning,Official CPC B60W
+G08G1,5,Road traffic control systems,T5,APPROVED_CONTEXTUAL,Traffic and autonomous mobility applications,Official CPC G08G
+B60W2555,5,Vehicle control indexing,T5,REVIEW,Confirm exact subgroup meaning,Official CPC B60W
+G01S13,3,Radar systems,,UNMAPPED,Sensor technology alone does not establish AI category,Official CPC G01S
+H04W4,3,Wireless communication services,,UNMAPPED,Communication technology alone does not establish AI category,Official CPC H04W
+G06Q50,3,ICT for particular business sectors,,UNMAPPED,Requires specific application evidence,Official CPC G06Q
+G06F18,,General pattern recognition,T1,APPROVED_CONTEXTUAL,General pattern recognition may include statistical or machine-learning techniques; require supporting patent text,Official CPC G06F
+G06V30,,Character recognition and document-oriented image recognition,T2,APPROVED_DIRECT,Direct T2 assignment for character recognition and document-oriented image recognition under the project taxonomy,Official CPC G06V

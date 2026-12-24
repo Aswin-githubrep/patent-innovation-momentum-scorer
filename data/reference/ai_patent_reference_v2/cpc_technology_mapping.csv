@@ -1,0 +1,31 @@
+cpc_group,technology_id,mapping_type,mapping_rationale,evidence_source,confidence,mapping_version
+G06N3,T1,DIRECT,Biological-model computing and neural-network methods,OECD 2025 and CPC definition,HIGH,1.0
+G06N5,T1,DIRECT,Knowledge-based computing,OECD 2025 and CPC definition,HIGH,1.0
+G06N7,T1,DIRECT,Computing based on specific mathematical models,OECD 2025 and CPC definition,HIGH,1.0
+G06N20,T1,DIRECT,Machine learning,OECD 2025 and CPC definition,HIGH,1.0
+G06N99,T1,CONTEXTUAL,Other special computational models; assign to T1 only when title or abstract confirms an AI/ML method,OECD 2025 and CPC definition,MEDIUM,1.0
+G06T7,T2,DIRECT,Image analysis and image understanding,OECD 2025 and CPC definition,HIGH,1.0
+G06V10,T2,DIRECT,Image recognition and understanding,OECD 2025 and CPC definition,HIGH,1.0
+G06V20,T2,DIRECT,Video recognition and understanding,OECD 2025 and CPC definition,HIGH,1.0
+G06F17,T3,CONTEXTUAL,Text and language processing applications,OECD 2025 and CPC definition,MEDIUM,1.0
+G06F40,T3,CONTEXTUAL,Natural language processing applications,OECD 2025 and CPC definition,MEDIUM,1.0
+B60W30,T5,CONTEXTUAL,Vehicle control and autonomous driving applications,OECD 2025,MEDIUM,1.0
+B64U10,T5,CONTEXTUAL,Aircraft and aviation applications,OECD 2025,MEDIUM,1.0
+G06F40/00,T3,DIRECT,Text and natural language processing including natural language understanding and translation,USPTO CPC Definition G06F 2026.08,HIGH,1.0
+G10L13/00,T4,DIRECT,Synthetic speech and text to speech systems,USPTO CPC Definition G10L 2026.08,HIGH,1.0
+G10L15/00,T4,DIRECT,Speech recognition,USPTO CPC Definition G10L 2026.08,HIGH,1.0
+G10L17/00,T4,DIRECT,Speaker identification authentication and verification,USPTO CPC Definition G10L 2026.08,HIGH,1.0
+G10L21/00,T4,DIRECT,Speech enhancement source separation and speech signal modification,USPTO CPC Definition G10L 2026.08,HIGH,1.0
+G10L25/00,T4,DIRECT,Speech and voice signal analysis,USPTO CPC Definition G10L 2026.08,HIGH,1.0
+B25J,T5,CONTEXTUAL,Robotic manipulators and robot systems; AI relevance must be confirmed,USPTO CPC Definition B25J 2026.08,MEDIUM,1.0
+G05D1,T5,CONTEXTUAL,Autonomous or assisted vehicle position and course control; AI relevance must be confirmed,USPTO CPC Definition G05D 2026.08,MEDIUM,1.0
+B60W30/00,T5,CONTEXTUAL,Vehicle control systems; AI relevance must be confirmed,OECD 2025 and CPC definition,MEDIUM,1.0
+B60W40/00,T5,CONTEXTUAL,Vehicle subsystem control and monitoring; AI relevance must be confirmed,OECD 2025 and CPC definition,MEDIUM,1.0
+B60W50/00,T5,CONTEXTUAL,Vehicle control system details; AI relevance must be confirmed,OECD 2025 and CPC definition,MEDIUM,1.0
+G16B,T6,CONTEXTUAL,Bioinformatics application domain; AI application must be supported by text,USPTO CPC scheme,MEDIUM,1.0
+G16C,T6,CONTEXTUAL,Computational chemistry and material science application domain; AI application must be supported by text,USPTO CPC scheme,MEDIUM,1.0
+G16H,T6,CONTEXTUAL,Healthcare informatics application domain; AI application must be supported by text,USPTO CPC scheme,MEDIUM,1.0
+G06T5/60,T2,CONTEXTUAL,Machine-learning-based image enhancement or restoration; assign to Computer Vision when patent text supports image analysis or visual processing,USPTO CPC Definition G06T5/60,MEDIUM,1.0
+G06V40/18,T2,DIRECT,"Recognition of eye characteristics, including iris recognition, in image or video data","USPTO CPC Definition G06V 2026.08",HIGH,1.0
+G06F18,T1,CONTEXTUAL,General pattern recognition including statistical and machine-learning techniques; assign to T1 only when patent text confirms an AI/ML method,Official CPC Definition G06F18/00,MEDIUM,1.0
+G06V30,T2,DIRECT,Character recognition digital ink and document-oriented image-based pattern recognition,USPTO CPC Definition G06V 2026.08,HIGH,1.0
