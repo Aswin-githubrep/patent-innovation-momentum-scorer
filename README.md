@@ -3,6 +3,8 @@
 
 A research prototype for analysing AI-related patent activity, comparing technology momentum, and exploring patent text through semantic search and unsupervised clustering.
 
+**Live Dashboard:** [PIMS – Patent Innovation Momentum Scorer](https://patent-innovation-momentum-scorer-pims-patent-analytics.streamlit.app/)
+
 ![PIMS Dashboard](docs/images/dashboard.png)
 *2024–2025 cohorts are incomplete due to publication lag.*
 
